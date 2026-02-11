@@ -27,7 +27,10 @@ override.tf.json
 .terraformrc
 terraform.rc
 
-# Ignore Google Cloud SDK
-google-cloud-sdk/
+# Ignore archive files
 *.tar.gz
 *.zip
+
+# User requested exclusions
+terraform.tfvars.example
+.terraform.lock.hcl
