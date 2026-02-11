@@ -26,3 +26,8 @@ override.tf.json
 # Ignore CLI configuration files
 .terraformrc
 terraform.rc
+
+# Ignore Google Cloud SDK
+google-cloud-sdk/
+*.tar.gz
+*.zip

@@ -8,11 +8,6 @@ variable "secret_id" {
   type        = string
 }
 
-variable "secret_data" {
-  description = "The data to store in the secret"
-  type        = string
-  sensitive   = true
-}
 
 variable "labels" {
   description = "Labels to apply to the secret"

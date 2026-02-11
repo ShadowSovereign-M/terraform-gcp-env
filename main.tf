@@ -2,12 +2,7 @@
 # Enable Required APIs
 ############################
 resource "google_project_service" "required" {
-  for_each = toset([
-    "compute.googleapis.com",
-    "run.googleapis.com",
-    "pubsub.googleapis.com",
-    "secretmanager.googleapis.com"
-  ])
+  for_each = toset(var.gcp_service_list)
 
   service            = each.value
   disable_on_destroy = false
@@ -44,11 +39,10 @@ module "pubsub" {
 module "secret_manager" {
   source = "./modules/secret_manager"
 
-  for_each = var.secrets
+  for_each = toset(var.secrets)
 
   project_id  = var.project_id
   secret_id   = each.key
-  secret_data = each.value
   labels      = local.common_labels
 
   depends_on = [google_project_service.required]
@@ -84,7 +78,27 @@ module "cloud_run" {
   image        = each.value.image
   cpu          = each.value.cpu
   memory       = each.value.memory
+  allow_public_access = each.value.allow_public_access
   labels       = local.common_labels
+
+  depends_on = [google_project_service.required]
+}
+
+############################
+# Cloud SQL Module
+############################
+module "cloud_sql" {
+  source = "./modules/cloud_sql"
+
+  for_each = var.db_configs
+
+  project_id       = var.project_id
+  region           = var.region
+  instance_name    = each.key
+  database_version = each.value.database_version
+  tier             = each.value.tier
+  db_name          = each.value.db_name
+  labels           = local.common_labels
 
   depends_on = [google_project_service.required]
 }
